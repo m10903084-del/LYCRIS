@@ -437,6 +437,7 @@ if (!settings) {
 
   onAuthStateChanged(auth, async user => {
     currentUser = user;
+    console.log("LYCRIS OTURUM:", user ? user.email : "KULLANICI YOK");
     ready = false;
     lastData = "";
     clearTimeout(syncTimer);
