@@ -55,7 +55,7 @@ body.np .p>.r:nth-of-type(1){display:flex}body.np .p #eq:not([hidden]){display:b
 /* iOS cam: içerik çubukların altından kayar */
 :root{--sp:cubic-bezier(.34,1.45,.5,1);--top:calc(env(safe-area-inset-top,0px) + 78px)}
 body{position:relative}
-main{position:absolute;inset:0;padding:var(--top) 18px 240px}
+main{position:absolute;inset:0;padding:var(--top) 18px 310px}
 header,.p,nav{position:absolute;left:8px;right:8px;z-index:3;margin:0;background:rgba(38,30,48,.48)!important;-webkit-backdrop-filter:blur(40px) saturate(210%);backdrop-filter:blur(40px) saturate(210%);border:.5px solid #ffffff2e;box-shadow:inset 0 .5px 0 #ffffff30,0 14px 40px -18px #000}
 body.light header,body.light .p,body.light nav{background:rgba(255,255,255,.6)!important}
 header{top:calc(env(safe-area-inset-top,0px) + 4px);border-radius:22px;padding:8px 12px}#art{width:52px;height:52px}
@@ -71,6 +71,23 @@ body.typing main,body.full main{padding-top:20px}body.full main{padding-top:30vh
 button:active{transform:scale(.86)}button{transition:transform .45s var(--sp),background .3s}nav button.on svg{animation:hop .6s var(--sp)}@keyframes hop{40%{transform:translateY(-6px) scale(1.25)}}
 #lines p{transition:transform .8s var(--sp),opacity .5s,filter .5s}
 #syn{position:sticky;top:0;z-index:2;font-size:13px}#syn.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+
+/* ===== Liquid Glass ===== */
+body:not(.light){background:#05030d}
+#bg{filter:blur(50px) saturate(220%) brightness(.65)}
+body::before,body::after{content:"";position:fixed;width:80vw;height:80vw;border-radius:50%;z-index:-1;filter:blur(60px);opacity:.55;pointer-events:none;animation:blob 14s ease-in-out infinite alternate}
+body::before{background:var(--a);top:-10vw;left:-25vw}body::after{background:#ff2d8d;bottom:5vh;right:-30vw;animation-delay:-7s}@keyframes blob{to{transform:translate(18vw,22vh) scale(1.3)}}
+header,.p,nav,.it,.ly-account,.card,.w,#cc,#syn,main button,.p button{background:linear-gradient(155deg,#ffffff30,#ffffff0a 40%,#ffffff06 65%,#ffffff1c)!important;border:.5px solid #ffffff45!important;box-shadow:inset 0 1.5px 1px #ffffff70,inset 0 -2px 4px #ffffff18,inset 0 -10px 20px -12px var(--a),0 8px 0 -5px #0004,0 16px 30px -14px #000c}
+button{border-radius:999px;position:relative;overflow:hidden;transform-style:preserve-3d}
+button:active{transform:perspective(300px) rotateX(14deg) scale(.9)!important;filter:brightness(1.35)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{to{transform:scale(12);opacity:0}}
+#pp{width:66px;height:66px;background:radial-gradient(circle at 30% 20%,#fff9,transparent 45%),linear-gradient(140deg,var(--a),#ff2d8d)!important}
+h2{font-size:36px}nav button{box-shadow:none!important;border:0!important;background:none!important}nav button.on{background:linear-gradient(160deg,#ffffff45,#ffffff12)!important;box-shadow:inset 0 1px 1px #fff8,0 6px 16px -6px var(--a)!important}
+#lines{padding:8px 18px;border-radius:30px;background:#0003;border:.5px solid #ffffff25}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}.w{min-height:112px;padding:14px;border-radius:28px!important;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;animation:pop .7s var(--sp) both}.w.big{grid-column:span 2}.w small{opacity:.65;font-size:11px}.w b{font-size:17px}
+#cc{position:fixed;left:8px;right:8px;bottom:8px;z-index:8;border-radius:34px;padding:18px;background:#1c1530cc!important;backdrop-filter:blur(40px) saturate(220%);-webkit-backdrop-filter:blur(40px) saturate(220%);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:translateY(115%);visibility:hidden;transition:.55s var(--sp)}#cc.on{transform:none;visibility:visible}#cc input{grid-column:span 3}#cc button{min-height:58px;font-size:12px}
+.gal{display:flex;overflow-x:auto;gap:4px;padding:24px 30%;perspective:700px;scroll-snap-type:x mandatory}.gal button{flex:0 0 150px;height:150px;border-radius:24px!important;scroll-snap-align:center;background-size:cover!important;transition:transform .2s}
+@supports not (backdrop-filter:blur(1px)){header,.p,nav,#cc{background:#211a36!important}}
 </style></head><body>
 <div id="sp">LYCRIS</div><div id="bg"></div><canvas id="c"></canvas>
 <header><img id="art" alt="" crossorigin="anonymous"><div style="flex:1;min-width:0"><b id="ti">Bir şarkı seç</b><div id="su">Ara, dosya aç veya dinlet</div></div><button id="fav" aria-label="Favorilere ekle">♡</button></header>
@@ -80,7 +97,7 @@ button:active{transform:scale(.86)}button{transition:transform .45s var(--sp),ba
 <section class="v" id="v1"><h2>Ara</h2><form id="fm" class="r" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Şarkı veya sanatçı" aria-label="Arama"><button>Ara</button></form><div class="r" id="recent"></div>
 <p>Bir sonuca dokun: şarkının tamamı görünür YouTube oynatıcısında çalar.</p><p id="msg" role="status"></p><div id="res"></div></section>
 <section class="v" id="v2"><h2>Kitaplığın</h2><h3>Sözlerde ara</h3><input id="lq" placeholder="Dinlediklerinin sözlerinde ara" style="width:100%"><div id="lr"></div><h3>Sıradakiler</h3><div id="qu"></div><h3>Favori sözler</h3><div id="fl"></div><h3>Çalma listeleri</h3><div id="pls"></div><h3>Anılar</h3><div id="mems"></div><h3>Favoriler</h3><div id="favs"></div><h3>Geçmiş</h3><div id="hist"></div></section>
-<section class="v" id="v3"><div class="r">LYCRIS teması <select id="theme"><option value="">Albüme göre</option><option value="#3b82f6,#1e1b4b,#22d3ee">Midnight</option><option value="#be123c,#581c3f,#fb7185">Velvet</option><option value="#2dd4bf,#7c3aed,#a3e635">Aurora</option><option value="#a1a1aa,#3f3f46,#f4f4f5">Obsidian</option><option value="#9333ea,#4c1d95,#e879f9">Royal Purple</option></select></div><div class="r"><button id="priv"></button></div>
+<section class="v" id="v3"><h3>Profil</h3><div class="r"><input id="pn" placeholder="Kullanıcı adı"><input id="pb" placeholder="Kısa biyografi"></div><h3>Araçlar</h3><div class="r"><button id="bgb">Arka plan seç</button><button id="bgx">Arka planı kaldır</button><button id="night"></button><button id="dup">Tekrarları temizle</button><button id="bak">Yedek indir</button><button id="res_">Yedeği yükle</button><input type="file" id="bgf" accept="image/*" hidden><input type="file" id="rsf" accept=".json" hidden></div><p id="tool"></p><div class="r">LYCRIS teması <select id="theme"><option value="">Albüme göre</option><option value="#3b82f6,#1e1b4b,#22d3ee">Midnight</option><option value="#be123c,#581c3f,#fb7185">Velvet</option><option value="#2dd4bf,#7c3aed,#a3e635">Aurora</option><option value="#a1a1aa,#3f3f46,#f4f4f5">Obsidian</option><option value="#9333ea,#4c1d95,#e879f9">Royal Purple</option></select></div><div class="r"><button id="priv"></button></div>
 <div class="r">Yazı tipi <select id="ff"><option>Plus Jakarta Sans</option><option>Inter</option><option>Poppins</option><option>Montserrat</option><option>Manrope</option></select></div>
 <div class="r">Boyut <input type="range" id="fs" min="18" max="48" value="28"></div>
 <div class="r">Satır aralığı <input type="range" id="lh" min="1.1" max="2" step=".05" value="1.35"></div>
@@ -98,17 +115,17 @@ button:active{transform:scale(.86)}button{transition:transform .45s var(--sp),ba
 <div class="r"><input id="sq" placeholder="Spotify’da parça veya sanatçı"><button id="ss1">Ara</button><button id="sf">Çalanı takip et</button></div><div id="sr"></div>
 <h3>Dışarıda aç</h3><div class="r"><button id="oy">YouTube’da aç</button><button id="os">Spotify’da aç</button></div>
 <p>İzinler yalnızca arama ve çalan parçayı okumak içindir. Erişim anahtarları kaydedilmez; sayfa kapanınca silinir.</p></section>
-<section class="v" id="v5"><h2 id="hi"></h2><div class="grid" id="quick"></div><h3>Son dinlenenler</h3><div id="rh"></div><h3>İstatistiklerin</h3><p id="stats"></p><h3>Günün önerileri</h3><div id="daily">Yükleniyor…</div><h3>Dinleme takvimi</h3><div class="cal" id="cal"></div><p id="day"></p></section>
+<section class="v" id="v5"><h2 id="hi"></h2><div class="bento" id="bento"></div><h3>Ruh hâlin</h3><div class="row" id="mood" style="display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px"></div><h3>Albüm galerisi</h3><div class="gal" id="gal"></div><div class="grid" id="quick"></div><h3>Son dinlenenler</h3><div id="rh"></div><h3>İstatistiklerin</h3><p id="stats"></p><h3>Günün önerileri</h3><div id="daily">Yükleniyor…</div><h3>Dinleme takvimi</h3><div class="cal" id="cal"></div><p id="day"></p></section>
 </main>
 <div class="p"><canvas id="eq" width="300" height="28"></canvas><div class="r"><button id="mute" aria-label="Sesi kapat">🔊</button><input type="range" id="vol" min="0" max="1" step=".05" value="1" aria-label="Ses düzeyi"></div><div id="err" role="alert"></div>
 <div class="r"><input type="range" id="seek" value="0" max="1" step=".1" aria-label="Konum"><span id="tm">0:00</span></div>
 <div class="r" style="justify-content:center"><button id="prev" aria-label="Önceki">⏮</button><button id="pp" aria-label="Oynat veya duraklat">▶</button><button id="next" aria-label="Sonraki">⏭</button>
-<button id="more" aria-label="Diğer">⋯</button></div><div class="r" id="extra" hidden style="justify-content:center"><button id="bk">⏪ 10</button><button id="fw10">10 ⏩</button><button id="shuf">Karışık: kapalı</button><button id="loop">Tekrar: kapalı</button><button id="spd">Hız 1×</button><button id="slp">Uyku: kapalı</button><button id="addq">+ Sıraya</button><button id="smart">Akıllı karışık</button><button id="sl">Sözü kaydet</button><button id="addpl">+ Listeye</button><button id="mem">Anı kartı</button><button id="am">YouTube’da aç</button><button id="om">−0,5 sn</button><button id="op">+0,5 sn</button><button id="full">Tam ekran</button><button id="share">Paylaş</button>
+<button id="more" aria-label="Diğer">⋯</button></div><div class="r" id="extra" hidden style="justify-content:center"><button id="bk">⏪ 10</button><button id="fw10">10 ⏩</button><button id="shuf">Karışık: kapalı</button><button id="loop">Tekrar: kapalı</button><button id="spd">Hız 1×</button><button id="slp">Uyku: kapalı</button><button id="addq">+ Sıraya</button><button id="smart">Akıllı karışık</button><button id="radio">Şarkı radyosu</button><button id="ab">A-B tekrar</button><button id="ccb">Kontrol merkezi</button><button id="sl">Sözü kaydet</button><button id="addpl">+ Listeye</button><button id="mem">Anı kartı</button><button id="am">YouTube’da aç</button><button id="om">−0,5 sn</button><button id="op">+0,5 sn</button><button id="full">Tam ekran</button><button id="share">Paylaş</button>
 <label><button id="open">Dosya aç</button><input type="file" id="file" accept="audio/*,.lrc" multiple hidden></label></div></div>
 <nav><button class="on">♪<br>Sözler</button><button>⌕<br>Ara</button><button>▤<br>Kitaplık</button><button>⚙<br>Ayarlar</button><button>⇄<br>Bağlantı</button><button>⌂<br>Ana sayfa</button></nav>
 <button id="x">Kapat</button><audio id="au"></audio>
 <script>
-const YT_KEY=''; // YouTube Data API v3 anahtarını tırnakların arasına yapıştır (siteyle kısıtla)
+const YT_KEY='AIzaSyAjtnChrazBc_Gg5XWzOJzaLl-42dmvGSI'; // YouTube Data API v3 anahtarını tırnakların arasına yapıştır (siteyle kısıtla)
 const $=id=>document.getElementById(id),au=$('au');
 const load=(k,d)=>{try{return JSON.parse(localStorage['ly_'+k])??d}catch{return d}},save=(k,v)=>{if(['hist','stats','log','recent'].includes(k)&&load('priv',false))return;try{localStorage['ly_'+k]=JSON.stringify(v)}catch{}};
 let song=null,L=[],cur=-1,off=0,mode='clock',base=0,t0=0,run=false,queue=[],qi=0,an,data,cols=['#7c3aed','#2563eb','#db2777'],req=0;
@@ -230,7 +247,7 @@ if(!v){if(!YT_KEY)return err('Tam şarkı için YouTube API anahtarı eklenmeli.
 try{const get=async p=>{const r=await fetch('https://www.googleapis.com/youtube/v3/'+p+'&key='+YT_KEY);if(!r.ok)throw r.status;return r.json()};
 const a=await get('search?part=id&type=video&videoEmbeddable=true&maxResults=5&q='+encodeURIComponent(x.artistName+' '+x.trackName));const b=await get('videos?part=contentDetails&id='+a.items.map(i=>i.id.videoId));
 const secs=d=>{const m=d.match(/(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)},gap=i=>x.duration?Math.abs(secs(i.contentDetails.duration)-x.duration):0;
-v=b.items.sort((p,q)=>gap(p)-gap(q))[0]?.id;if(!v)return err('YouTube’da oynatılabilir sürüm bulunamadı.');known[x.id]=v;save('yv',known)}catch(e){console.error('LYCRIS youtube:',e);return err(e==403?'YouTube kotası doldu ya da anahtar izinli değil.':'YouTube’a ulaşılamadı.')}}
+v=b.items.sort((p,q)=>gap(p)-gap(q))[0]?.id;if(!v)return err('YouTube’da oynatılabilir sürüm bulunamadı.');known[x.id]=v;save('yv',known)}catch(e){console.error('LYCRIS youtube:',e);return err(e==403||e==429?'YouTube izni yok: Google Cloud’da lycris-65669 için YouTube Data API v3’ü etkinleştir (ya da günlük 100 arama doldu).':'YouTube’a ulaşılamadı.')}}
 if(id==picks){err('');ytPlay(v,true)}}
 au.addEventListener('playing',()=>{document.body.classList.add('playing');if(preview)err('30 sn önizleme (Apple). Sözler bu bölümle eşitlenmez.')});au.addEventListener('pause',()=>document.body.classList.remove('playing'));
 au.onended=()=>{if(!preview&&queue.length>1)play(shuffle?qi+1+Math.floor(Math.random()*(queue.length-1)):qi+1)};
@@ -292,6 +309,40 @@ for(const k of['pp','prev','next','more','mute']){const b=$(k),f=()=>{const p=I[
 let syncing_=false;const synText=t=>$('syn').textContent=t;
 $('syn').onclick=()=>{if(!L.length)return err('Bu şarkının zaman damgalı sözü yok; eşitlenemez.');syncing_=!syncing_;$('syn').classList.toggle('on',syncing_);synText(syncing_?'Şu an söylenen satıra dokun':'Sözleri eşitle')};
 $('lines').addEventListener('click',e=>{const p=e.target.closest('p');if(!syncing_||!p)return;e.stopPropagation();const l=L[[...$('lines').querySelectorAll('p')].indexOf(p)];if(!l)return;off=0;shift(Math.round((l.t-pos())*10)/10);syncing_=false;$('syn').classList.remove('on');synText('Eşitlendi ✓')},true);
+const buzz=()=>navigator.vibrate?.(8);
+addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;buzz();const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;b.append(d);setTimeout(()=>d.remove(),600)});
+const cc=document.createElement('div');cc.id='cc';document.body.append(cc);
+const ctl=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;cc.append(b)};
+ctl('Önceki',()=>$('prev').click());ctl('Oynat / Duraklat',()=>$('pp').click());ctl('Sonraki',()=>nextTrack());ctl('Karışık',()=>{$('shuf').click();err($('shuf').textContent)});ctl('Tekrar',()=>{$('loop').click();err($('loop').textContent)});ctl('Tema',()=>{const t=$('theme');t.selectedIndex=(t.selectedIndex+1)%t.options.length;t.onchange({target:t})});
+const vol=document.createElement('input');vol.type='range';vol.max=1;vol.step=.05;vol.value=1;vol.setAttribute('aria-label','Ses');vol.oninput=()=>{$('vol').value=vol.value;$('vol').oninput({target:vol})};cc.append(vol);ctl('Kapat',()=>cc.classList.remove('on'));
+$('ccb').onclick=()=>cc.classList.add('on');
+let tx,ty,tg;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tg=e.target},{passive:true});
+addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(tg.closest('input,select,.gal,.row'))return;
+if(tg.closest('header')&&y>60)document.body.classList.remove('np');else if(tg.closest('.p')&&y<-60)cc.classList.add('on');else if(tg.closest('#cc')&&y>60)cc.classList.remove('on');
+else if(Math.abs(x)>90&&Math.abs(y)<60){const o=[5,1,0,2,3],c=[...document.querySelectorAll('.v')].findIndex(v=>v.classList.contains('on')),n=o[o.indexOf(c)+(x<0?1:-1)];if(n!=null)tab(n)}},{passive:true});
+let A=null,B=null;$('ab').onclick=()=>{if(A==null){A=pos();$('ab').textContent='B noktası seç'}else if(B==null&&pos()>A+1){B=pos();$('ab').textContent='A-B açık · kapat'}else{A=B=null;$('ab').textContent='A-B tekrar'}};
+setInterval(()=>{if(B!=null&&pos()>=B)seekTo(A)},200);
+const fade=()=>{let v=0;const to=+$('vol').value,t=setInterval(()=>{v=Math.min(to,v+to/10||1);au.volume=v;yt?.setVolume?.(v*100);if(v>=to)clearInterval(t)},80)};au.addEventListener('play',fade);
+$('radio').onclick=async()=>{if(!song)return err('Önce bir şarkı seç.');err('Radyo hazırlanıyor…');try{const r=await getJSON('https://lrclib.net/api/search?q='+encodeURIComponent(song.artistName));Q=[...new Map(r.filter(x=>x.syncedLyrics&&x.trackName!=song.trackName).map(x=>[x.trackName,x])).values()].sort(()=>Math.random()-.5).slice(0,15);err(Q.length+' şarkı sıraya eklendi (aynı sanatçıdan).')}catch{err('Radyo oluşturulamadı.')}};
+for(const[m,q]of[['Mutlu','happy'],['Sakin','acoustic'],['Hüzünlü','sad'],['Enerjik','dance'],['Romantik','love']]){const b=document.createElement('button');b.textContent=m;b.onclick=()=>{tab(1);$('q').value=q;live(true)};$('mood').append(b)}
+const wid=(k,t,sub,fn,big)=>{const b=document.createElement('button');b.className='w'+(big?' big':'');for(const[tag,x]of[['small',k],['b',t],['small',sub]]){const e=document.createElement(tag);e.textContent=x;b.append(e)}b.onclick=fn;$('bento').append(b)};
+const home2=home;home=()=>{home2();const h=load('hist',[]),f=load('fav',[]),p=load('profile',{}),g_=load('log',{}),art=load('art',{});if(p.name)$('hi').textContent+=', '+p.name;$('bento').textContent='';
+const sum=n=>Array.from({length:n},(_,i)=>g_[day(new Date(Date.now()-i*864e5))]?.length||0).reduce((a,b)=>a+b);
+wid('ŞU AN ÇALAN',$('ti').textContent,$('su').textContent,()=>document.body.classList.add('np'),1);
+wid('FAVORİLER',f.length+' şarkı',f[0]?.trackName||'Kalp ile ekle',()=>tab(2));wid('SON DİNLENEN',h[0]?.trackName||'Henüz yok',h[0]?.artistName||'',()=>h[0]?pick(h[0]):tab(1));
+const all=[...f,...h],d=all[Math.floor(Date.now()/864e5)%all.length];wid('GÜNÜN ŞARKISI',d?.trackName||'Keşfet',d?.artistName||'Bir arama yap',()=>d?pick(d):tab(1));
+wid('İSTATİSTİK',sum(1)+' bugün',sum(7)+' hafta · '+sum(30)+' ay',()=>$('cal').scrollIntoView());wid('HIZLI ERİŞİM','Cihazdan müzik',p.bio||'Dosya aç',()=>$('file').click(),1);
+const G=$('gal');G.textContent='';[...new Map(all.map(x=>[x.id,x])).values()].slice(0,12).forEach(x=>{const b=document.createElement('button');b.setAttribute('aria-label',x.trackName);if(art[x.id])b.style.backgroundImage=`url("${art[x.id]}")`;else b.textContent=x.trackName;b.onclick=()=>pick(x);G.append(b)});if(!G.childNodes.length)G.textContent='Dinledikçe dolacak.';tilt()};
+function tilt(){const G=$('gal'),m=G.getBoundingClientRect();[...G.children].forEach(c=>{const r=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.x+r.width/2-m.x-m.width/2)/200));c.style.transform=`rotateY(${-45*d}deg) scale(${1-Math.abs(d)*.2})`})}$('gal').onscroll=tilt;
+const pr=load('profile',{});$('pn').value=pr.name||'';$('pb').value=pr.bio||'';$('pn').onchange=$('pb').onchange=()=>save('profile',{name:$('pn').value,bio:$('pb').value});
+const wall=()=>{const w=load('wall','');document.body.style.backgroundImage=w?`linear-gradient(#0008,#000a),url(${w})`:'';document.body.style.backgroundSize='cover'};wall();
+$('bgb').onclick=()=>$('bgf').click();$('bgx').onclick=()=>{save('wall','');wall()};$('bgf').onchange=e=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/i.height);c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);save('wall',c.toDataURL('image/jpeg',.7));wall()};i.src=URL.createObjectURL(e.target.files[0])};
+const nt=()=>{const on=load('night',false),h=new Date().getHours();$('night').textContent='Gece modu: '+(on?'otomatik':'kapalı');document.body.style.filter=on&&(h>=22||h<7)?'brightness(.75) saturate(.8)':''};$('night').onclick=()=>{save('night',!load('night',false));nt()};nt();
+$('dup').onclick=()=>{const p=load('pl',{});let n=0;for(const k in p){const u=[...new Map(p[k].map(x=>[(x.trackName+x.artistName).toLowerCase(),x])).values()];n+=p[k].length-u.length;p[k]=u}save('pl',p);$('tool').textContent=n+' tekrar eden şarkı kaldırıldı.'};
+const BK=['fav','hist','pl','mem','prefs','stats','recent','off','log','lines','profile'];
+$('bak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(BK.map(k=>[k,load(k,null)])))],{type:'application/json'}));a.download='lycris-yedek.json';a.click()};
+$('res_').onclick=()=>$('rsf').click();$('rsf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!confirm('Mevcut veriler yedekle değiştirilsin mi?'))return;BK.forEach(k=>d[k]!=null&&save(k,d[k]));location.reload()}catch{$('tool').textContent='Geçersiz yedek dosyası.'}};
+const tab2=tab;tab=i=>{$('extra').hidden=true;$('cc')?.classList.remove('on');tab2(i)};document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
 recents();tab(5);
 </script>
 
@@ -325,7 +376,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
-const keys=["fav","hist","pl","mem","prefs","stats","recent","off","log","lines"];
+const keys=["fav","hist","pl","mem","prefs","stats","recent","off","log","lines","profile"];
 let currentUser=null,ready=false,busy=null;
 const ls=localStorage,get=k=>{try{return JSON.parse(ls.getItem("ly_"+k))}catch{return null}};
 const read=()=>Object.fromEntries(keys.map(k=>[k,get(k)]));
