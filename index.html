@@ -219,4 +219,269 @@ c.toBlob(b=>{const f=new File([b],'lycris-ani.png',{type:'image/png'});if(naviga
 $('mem').onclick=()=>{const n=prompt('Bu anı için kendi notun');if(!n)return;const m={t:$('ti').textContent,a:$('su').textContent.split(' · ')[0],n,c:cols};save('mem',[m,...load('mem',[])].slice(0,20));card_(m)};
 const eq=$('eq'),eg=eq.getContext('2d');(function bars(){eg.clearRect(0,0,300,28);const on=an&&!au.paused;eq.hidden=!on&&au.paused;if(on){an.getByteFrequencyData(data);eg.fillStyle=cols[0];for(let i=0;i<40;i++){const h=2+data[i]/10;eg.fillRect(i*7.5,28-h,5,h)}}requestAnimationFrame(bars)})();
 recents();tab(5);
-</script></body></html>
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAjtnChrazBc_Gg5XWzOJzaLl-42dmvGSI",
+  authDomain: "lycris-65669.firebaseapp.com",
+  projectId: "lycris-65669",
+  storageBucket: "lycris-65669.firebasestorage.app",
+  messagingSenderId: "576232300094",
+  appId: "1:576232300094:web:1e2b76429d658c86fb6f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const keys = [
+  "fav", "hist", "pl", "mem",
+  "prefs", "stats", "recent", "off"
+];
+
+let currentUser = null;
+let ready = false;
+let syncing = false;
+let lastData = "";
+let syncTimer = null;
+
+const style = document.createElement("style");
+style.textContent = `
+.ly-account {
+  margin: 12px 0 24px;
+  padding: 22px;
+  border-radius: 25px;
+  border: 1px solid #ffffff28;
+  background:
+    radial-gradient(circle at 90% 0%,#7c3aed66,transparent 45%),
+    linear-gradient(135deg,#ffffff20,#ffffff08);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 15px 45px #0005,inset 0 1px 0 #ffffff25;
+}
+.ly-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#7c3aed,#2563eb);
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+.ly-heading {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.ly-description {
+  font-size: 13px;
+  opacity: .75;
+  margin: 9px 0 15px;
+  overflow-wrap: anywhere;
+}
+.ly-account button {
+  width: 100%;
+  margin-top: 9px;
+  border: 1px solid #ffffff35;
+  background: linear-gradient(110deg,#7c3aed,#2563eb);
+  color: white;
+  font-weight: 700;
+}
+.ly-foot {
+  font-size: 11px;
+  opacity: .55;
+  margin-top: 13px;
+  line-height: 1.5;
+}
+`;
+document.head.appendChild(style);
+
+const settings = document.getElementById("v3");
+
+if (!settings) {
+  console.error("LYCRIS Ayarlar bölümü bulunamadı.");
+} else {
+  const card = document.createElement("div");
+  card.className = "ly-account";
+
+  card.innerHTML = `
+    <div class="ly-symbol">✦</div>
+    <div class="ly-heading">LYCRIS HESABI</div>
+    <div class="ly-description" id="lyStatus">
+      Hesabınla giriş yap ve verilerini eşitle.
+    </div>
+    <button type="button" id="lyLogin">Google ile giriş yap</button>
+    <button type="button" id="lyLogout" hidden>Çıkış yap</button>
+    <div class="ly-foot">
+      Favorilerin, listelerin, geçmişin, ayarların ve anıların hesabınla eşitlenir.
+    </div>
+  `;
+
+  settings.prepend(card);
+
+  const status = card.querySelector("#lyStatus");
+  const login = card.querySelector("#lyLogin");
+  const logout = card.querySelector("#lyLogout");
+
+  function readLocal() {
+    const result = {};
+    for (const key of keys) {
+      try {
+        const value = localStorage.getItem("ly_" + key);
+        result[key] = value === null ? null : JSON.parse(value);
+      } catch {
+        result[key] = null;
+      }
+    }
+    return result;
+  }
+
+  function writeLocal(data) {
+    for (const key of keys) {
+      if (!Object.prototype.hasOwnProperty.call(data, key)) continue;
+      try {
+        localStorage.setItem("ly_" + key, JSON.stringify(data[key]));
+      } catch (error) {
+        console.error("LYCRIS local storage:", error);
+      }
+    }
+
+    window.dispatchEvent(new Event("lyCloudLoaded"));
+  }
+
+  async function sync() {
+    if (!currentUser || !ready || syncing) return;
+
+    const user = currentUser;
+    const data = readLocal();
+    const json = JSON.stringify(data);
+
+    if (json === lastData) return;
+
+    syncing = true;
+
+    try {
+      await setDoc(
+        doc(db, "users", user.uid, "data", "main"),
+        {
+          ...data,
+          updatedAt: Date.now()
+        },
+        { merge: true }
+      );
+
+      if (currentUser?.uid === user.uid) {
+        lastData = json;
+        status.textContent = "☁ Verilerin eşitlendi";
+      }
+    } catch (error) {
+      console.error("LYCRIS sync:", error);
+      status.textContent = "Senkronizasyon başarısız. İnternetini kontrol et.";
+    } finally {
+      syncing = false;
+    }
+  }
+
+  function scheduleSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(sync, 1200);
+  }
+
+  login.addEventListener("click", async () => {
+    login.disabled = true;
+    status.textContent = "Google hesabın açılıyor...";
+
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error("LYCRIS login:", error);
+
+      if (error.code === "auth/popup-blocked") {
+        status.textContent = "Google penceresi engellendi. Tarayıcı izinlerini kontrol et.";
+      } else if (error.code === "auth/unauthorized-domain") {
+        status.textContent = "Bu site Firebase yetkili alan adlarında değil.";
+      } else {
+        status.textContent = "Giriş başarısız: " + error.message;
+      }
+    } finally {
+      login.disabled = false;
+    }
+  });
+
+  logout.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Çıkış yapılamadı.";
+    }
+  });
+
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    ready = false;
+    lastData = "";
+    clearTimeout(syncTimer);
+
+    if (!user) {
+      status.textContent = "Henüz giriş yapılmadı.";
+      login.hidden = false;
+      logout.hidden = true;
+      return;
+    }
+
+    login.hidden = true;
+    logout.hidden = false;
+    status.textContent = "Bulut verilerin yükleniyor...";
+
+    try {
+      const ref = doc(db, "users", user.uid, "data", "main");
+      const snapshot = await getDoc(ref);
+
+      if (currentUser?.uid !== user.uid) return;
+
+      if (snapshot.exists()) {
+        writeLocal(snapshot.data());
+      }
+
+      ready = true;
+      await sync();
+
+      if (currentUser?.uid === user.uid) {
+        status.textContent = "✓ " + (user.displayName || user.email);
+      }
+    } catch (error) {
+      console.error("LYCRIS cloud:", error);
+      status.textContent = "Bulut verilerine ulaşılamadı. Tekrar deneyebilirsin.";
+    }
+  });
+
+  window.addEventListener("storage", scheduleSync);
+  window.addEventListener("lyCloudLoaded", () => {
+    if (typeof library === "function") library();
+    if (typeof home === "function") home();
+  });
+
+  setInterval(sync, 5000);
+}
+</script>
+</body>
+</html>
