@@ -34,16 +34,53 @@ body.full header,body.full nav,body.full .p{display:none}body.full main{padding-
 #sp{position:fixed;inset:0;background:#000;color:#fff;display:grid;place-items:center;font-size:48px;font-weight:700;letter-spacing:.2em;animation:out 2s forwards;z-index:9;text-shadow:0 0 40px #7c3aed}
 @keyframes out{0%{opacity:0;transform:scale(.8);filter:blur(12px)}40%,75%{opacity:1;transform:none;filter:none}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+
+:root{--g:#ffffff0d;--line:#ffffff1a}
+body:not(.light){background:radial-gradient(90% 55% at 100% 0,#4c0f3a,transparent 70%),radial-gradient(80% 60% at 0 35%,#2a1065,transparent 70%),#07040c}
+body[data-th=Midnight]{background:linear-gradient(170deg,#0b1437,#02030a 60%)!important}body[data-th=Velvet]{background:linear-gradient(165deg,#4a0720,#0c0208 65%)!important}body[data-th=Aurora]{background:linear-gradient(160deg,#063b3a,#160a33 55%,#030208)!important}body[data-th=Obsidian]{background:#000!important}body[data-th=Obsidian] #c{opacity:.25}body[data-th="Royal Purple"]{background:linear-gradient(165deg,#3b0a70,#0b0217 70%)!important}
+body[data-th=Obsidian] .p{border-radius:12px}body[data-th=Velvet] .p{border-color:#fb718555}body[data-th=Aurora] .p{border-color:#2dd4bf55}
+button,input,select{border-color:var(--line);border-radius:14px}h2{font-size:30px;font-weight:800;letter-spacing:-.03em}h3{font-size:17px;letter-spacing:-.01em}
+#bg{position:fixed;inset:-60px;z-index:-1;background:center/cover;filter:blur(55px) saturate(170%) brightness(.45);transition:background-image 1s}
+header{cursor:pointer}.p{border-color:var(--line);box-shadow:0 18px 50px -20px var(--a);margin-bottom:6px}
+.p #eq,.p>.r:nth-of-type(1),#err{display:none}.p #err:not(:empty){display:block}
+#pp{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;box-shadow:0 8px 26px -6px var(--a)}
+nav{margin:0 8px 6px;border-radius:22px;border:1px solid var(--line)}
+body.np main,body.np nav{display:none}body.np header{flex:1;min-height:0;flex-direction:column;justify-content:center;text-align:center;animation:in .6s var(--e)}
+body.np header>div{flex:none!important;max-width:100%}body.np #art{width:min(72vw,34dvh);height:min(72vw,34dvh);border-radius:28px;box-shadow:0 30px 80px -20px var(--a)}body.np #ti{font-size:22px}
+body.np .p>.r:nth-of-type(1){display:flex}body.np .p #eq:not([hidden]){display:block}
+.it,.ly-account{border:1px solid var(--line);background:var(--g)}.ly-account{border-radius:24px;padding:20px;margin:10px 0 20px}.ly-account button{width:100%;margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal button{padding:0;min-height:36px;border-radius:10px;opacity:.4}.cal button.d{opacity:1;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.q{display:flex;gap:6px;align-items:center;margin:6px 0}.q span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* iOS cam: içerik çubukların altından kayar */
+:root{--sp:cubic-bezier(.34,1.45,.5,1);--top:calc(env(safe-area-inset-top,0px) + 78px)}
+body{position:relative}
+main{position:absolute;inset:0;padding:var(--top) 18px 240px}
+header,.p,nav{position:absolute;left:8px;right:8px;z-index:3;margin:0;background:rgba(38,30,48,.48)!important;-webkit-backdrop-filter:blur(40px) saturate(210%);backdrop-filter:blur(40px) saturate(210%);border:.5px solid #ffffff2e;box-shadow:inset 0 .5px 0 #ffffff30,0 14px 40px -18px #000}
+body.light header,body.light .p,body.light nav{background:rgba(255,255,255,.6)!important}
+header{top:calc(env(safe-area-inset-top,0px) + 4px);border-radius:22px;padding:8px 12px}#art{width:52px;height:52px}
+nav{bottom:calc(env(safe-area-inset-bottom,0px) + 6px);height:64px;border-radius:26px}
+.p{bottom:calc(env(safe-area-inset-bottom,0px) + 76px);border-radius:28px}
+#ytbox:not([hidden]){margin-top:var(--top);z-index:2}body:has(#ytbox:not([hidden])) main{top:calc(var(--top) + 210px);padding-top:8px}
+body.np header{inset:0 0 270px;left:0;right:0;border:0;border-radius:0;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;animation:sheet .7s var(--sp)}
+body.np .p{bottom:12px;animation:sheet .8s var(--sp)}@keyframes sheet{from{transform:translateY(60%);opacity:0}}
+#art{transition:transform .7s var(--sp),width .6s var(--sp),height .6s var(--sp)}body.np:not(.playing) #art{transform:scale(.82)}body.np.playing #art{animation:none}
+body.typing main,body.full main{padding-top:20px}body.full main{padding-top:30vh}body.typing main{padding-bottom:20px}
+.v.on{animation:page .65s var(--sp)}@keyframes page{from{opacity:0;transform:translateX(44px) scale(.96)}}
+.it{animation:pop .7s var(--sp) both}@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.9)}}
+button:active{transform:scale(.86)}button{transition:transform .45s var(--sp),background .3s}nav button.on svg{animation:hop .6s var(--sp)}@keyframes hop{40%{transform:translateY(-6px) scale(1.25)}}
+#lines p{transition:transform .8s var(--sp),opacity .5s,filter .5s}
+#syn{position:sticky;top:0;z-index:2;font-size:13px}#syn.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
 </style></head><body>
-<div id="sp">LYCRIS</div><canvas id="c"></canvas>
+<div id="sp">LYCRIS</div><div id="bg"></div><canvas id="c"></canvas>
 <header><img id="art" alt="" crossorigin="anonymous"><div style="flex:1;min-width:0"><b id="ti">Bir şarkı seç</b><div id="su">Ara, dosya aç veya dinlet</div></div><button id="fav" aria-label="Favorilere ekle">♡</button></header>
 <div id="ytbox" hidden style="height:210px;flex:none"><div id="yt"></div></div>
 <main id="m">
-<section class="v on" id="v0"><div id="lines"><p class="on">Sözler burada akacak. Başlamak için “Ara”ya dokun ya da cihazından bir şarkı aç.</p></div></section>
+<section class="v on" id="v0"><button id="syn">Sözleri eşitle</button><div id="lines"><p class="on">Sözler burada akacak. Başlamak için “Ara”ya dokun ya da cihazından bir şarkı aç.</p></div></section>
 <section class="v" id="v1"><h2>Ara</h2><form id="fm" class="r" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Şarkı veya sanatçı" aria-label="Arama"><button>Ara</button></form><div class="r" id="recent"></div>
-<p>Bir sonuca dokun: varsa 30 saniyelik resmi önizleme çalar.</p><p id="msg" role="status"></p><div id="res"></div></section>
-<section class="v" id="v2"><h2>Kitaplığın</h2><h3>Çalma listeleri</h3><div id="pls"></div><h3>Anılar</h3><div id="mems"></div><h3>Favoriler</h3><div id="favs"></div><h3>Geçmiş</h3><div id="hist"></div></section>
-<section class="v" id="v3">
+<p>Bir sonuca dokun: şarkının tamamı görünür YouTube oynatıcısında çalar.</p><p id="msg" role="status"></p><div id="res"></div></section>
+<section class="v" id="v2"><h2>Kitaplığın</h2><h3>Sözlerde ara</h3><input id="lq" placeholder="Dinlediklerinin sözlerinde ara" style="width:100%"><div id="lr"></div><h3>Sıradakiler</h3><div id="qu"></div><h3>Favori sözler</h3><div id="fl"></div><h3>Çalma listeleri</h3><div id="pls"></div><h3>Anılar</h3><div id="mems"></div><h3>Favoriler</h3><div id="favs"></div><h3>Geçmiş</h3><div id="hist"></div></section>
+<section class="v" id="v3"><div class="r">LYCRIS teması <select id="theme"><option value="">Albüme göre</option><option value="#3b82f6,#1e1b4b,#22d3ee">Midnight</option><option value="#be123c,#581c3f,#fb7185">Velvet</option><option value="#2dd4bf,#7c3aed,#a3e635">Aurora</option><option value="#a1a1aa,#3f3f46,#f4f4f5">Obsidian</option><option value="#9333ea,#4c1d95,#e879f9">Royal Purple</option></select></div><div class="r"><button id="priv"></button></div>
 <div class="r">Yazı tipi <select id="ff"><option>Plus Jakarta Sans</option><option>Inter</option><option>Poppins</option><option>Montserrat</option><option>Manrope</option></select></div>
 <div class="r">Boyut <input type="range" id="fs" min="18" max="48" value="28"></div>
 <div class="r">Satır aralığı <input type="range" id="lh" min="1.1" max="2" step=".05" value="1.35"></div>
@@ -51,7 +88,7 @@ body.full header,body.full nav,body.full .p{display:none}body.full main{padding-
 <div class="r">Hizalama <select id="al"><option value="left">Sola</option><option value="center">Ortaya</option><option value="right">Sağa</option></select> Kalınlık <select id="fw"><option value="700">Kalın</option><option value="400">İnce</option></select></div>
 <div class="r">Yazı rengi <input type="color" id="co" value="#f5f3ff"><button id="th">Açık / koyu</button></div>
 <div class="r">Görsel stil <select id="st"><option value="0">Aurora</option><option value="1">Parçacık</option><option value="2">Ses halkaları</option></select></div>
-<div class="r"><button id="wipe">Verilerimi sil</button></div></section>
+<div class="r"><button id="wipe">Bu cihazdaki verileri sil</button></div></section>
 <section class="v" id="v4"><h3>YouTube</h3><p id="ys">Bağlı değil</p>
 <div class="r"><input id="yl" placeholder="YouTube bağlantısı yapıştır"><button id="ylb">Oynat</button></div>
 <div class="r"><input id="yc" placeholder="Google OAuth istemci kimliği"><button id="ycon">Bağlan</button><button id="yoff">Bağlantıyı kes</button></div>
@@ -61,18 +98,19 @@ body.full header,body.full nav,body.full .p{display:none}body.full main{padding-
 <div class="r"><input id="sq" placeholder="Spotify’da parça veya sanatçı"><button id="ss1">Ara</button><button id="sf">Çalanı takip et</button></div><div id="sr"></div>
 <h3>Dışarıda aç</h3><div class="r"><button id="oy">YouTube’da aç</button><button id="os">Spotify’da aç</button></div>
 <p>İzinler yalnızca arama ve çalan parçayı okumak içindir. Erişim anahtarları kaydedilmez; sayfa kapanınca silinir.</p></section>
-<section class="v" id="v5"><h2 id="hi"></h2><div class="grid" id="quick"></div><h3>Son dinlenenler</h3><div id="rh"></div><h3>İstatistiklerin</h3><p id="stats"></p></section>
+<section class="v" id="v5"><h2 id="hi"></h2><div class="grid" id="quick"></div><h3>Son dinlenenler</h3><div id="rh"></div><h3>İstatistiklerin</h3><p id="stats"></p><h3>Günün önerileri</h3><div id="daily">Yükleniyor…</div><h3>Dinleme takvimi</h3><div class="cal" id="cal"></div><p id="day"></p></section>
 </main>
 <div class="p"><canvas id="eq" width="300" height="28"></canvas><div class="r"><button id="mute" aria-label="Sesi kapat">🔊</button><input type="range" id="vol" min="0" max="1" step=".05" value="1" aria-label="Ses düzeyi"></div><div id="err" role="alert"></div>
 <div class="r"><input type="range" id="seek" value="0" max="1" step=".1" aria-label="Konum"><span id="tm">0:00</span></div>
 <div class="r" style="justify-content:center"><button id="prev" aria-label="Önceki">⏮</button><button id="pp" aria-label="Oynat veya duraklat">▶</button><button id="next" aria-label="Sonraki">⏭</button>
-<button id="more" aria-label="Diğer">⋯</button></div><div class="r" id="extra" hidden style="justify-content:center"><button id="bk">⏪ 10</button><button id="fw10">10 ⏩</button><button id="shuf">Karışık: kapalı</button><button id="loop">Tekrar: kapalı</button><button id="spd">Hız 1×</button><button id="slp">Uyku: kapalı</button><button id="addpl">+ Listeye</button><button id="mem">Anı kartı</button><button id="am">Apple Music’te aç</button><button id="om">−0,5 sn</button><button id="op">+0,5 sn</button><button id="full">Tam ekran</button><button id="share">Paylaş</button>
+<button id="more" aria-label="Diğer">⋯</button></div><div class="r" id="extra" hidden style="justify-content:center"><button id="bk">⏪ 10</button><button id="fw10">10 ⏩</button><button id="shuf">Karışık: kapalı</button><button id="loop">Tekrar: kapalı</button><button id="spd">Hız 1×</button><button id="slp">Uyku: kapalı</button><button id="addq">+ Sıraya</button><button id="smart">Akıllı karışık</button><button id="sl">Sözü kaydet</button><button id="addpl">+ Listeye</button><button id="mem">Anı kartı</button><button id="am">YouTube’da aç</button><button id="om">−0,5 sn</button><button id="op">+0,5 sn</button><button id="full">Tam ekran</button><button id="share">Paylaş</button>
 <label><button id="open">Dosya aç</button><input type="file" id="file" accept="audio/*,.lrc" multiple hidden></label></div></div>
 <nav><button class="on">♪<br>Sözler</button><button>⌕<br>Ara</button><button>▤<br>Kitaplık</button><button>⚙<br>Ayarlar</button><button>⇄<br>Bağlantı</button><button>⌂<br>Ana sayfa</button></nav>
 <button id="x">Kapat</button><audio id="au"></audio>
 <script>
+const YT_KEY=''; // YouTube Data API v3 anahtarını tırnakların arasına yapıştır (siteyle kısıtla)
 const $=id=>document.getElementById(id),au=$('au');
-const load=(k,d)=>{try{return JSON.parse(localStorage['ly_'+k])??d}catch{return d}},save=(k,v)=>{try{localStorage['ly_'+k]=JSON.stringify(v)}catch{}};
+const load=(k,d)=>{try{return JSON.parse(localStorage['ly_'+k])??d}catch{return d}},save=(k,v)=>{if(['hist','stats','log','recent'].includes(k)&&load('priv',false))return;try{localStorage['ly_'+k]=JSON.stringify(v)}catch{}};
 let song=null,L=[],cur=-1,off=0,mode='clock',base=0,t0=0,run=false,queue=[],qi=0,an,data,cols=['#7c3aed','#2563eb','#db2777'],req=0;
 const pos=()=>mode=='audio'?au.currentTime:mode=='yt'?(yt?.getCurrentTime?.()||0):base+(run?(performance.now()-t0)/1000:0);
 const seekTo=t=>{t=Math.max(0,t);if(mode=='audio')au.currentTime=t;else if(mode=='yt')yt.seekTo(t,true);else{base=t;t0=performance.now()}};
@@ -161,9 +199,9 @@ const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e
 const card=(box,label,img,fn)=>{const b=document.createElement('button');b.className='it';if(img){const i=new Image(64,48);i.src=img;i.style.cssText='object-fit:cover;vertical-align:middle;margin-right:8px';b.append(i)}b.append(label);b.onclick=fn;box.append(b)};
 let ytReady,lastVid,gt;
 const ytApi=()=>ytReady||=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;script('https://www.youtube.com/iframe_api').catch(e=>{ytReady=null;no(e)})});
-async function ytPlay(id){try{await ytApi()}catch{return err('YouTube oynatıcısı yüklenemedi.')}stop('yt');lastVid=null;$('ytbox').hidden=false;tab(0);
+async function ytPlay(id,keep){try{await ytApi()}catch{return err('YouTube oynatıcısı yüklenemedi.')}stop('yt');lastVid=keep?id:null;$('ytbox').hidden=false;tab(0);
 if(yt)return yt.loadVideoById(id);
-yt=new YT.Player('yt',{width:'100%',height:'210',videoId:id,playerVars:{autoplay:1,playsinline:1},events:{onError:()=>err('Bu video burada oynatılamıyor. “YouTube’da aç” seçeneğini dene.'),onStateChange:e=>{btn();const d=yt.getVideoData();if(e.data!=1||d.video_id==lastVid)return;lastVid=d.video_id;$('seek').max=yt.getDuration();
+yt=new YT.Player('yt',{width:'100%',height:'210',videoId:id,playerVars:{autoplay:1,playsinline:1},events:{onError:()=>err('Bu video burada oynatılamıyor. “YouTube’da aç” seçeneğini dene.'),onStateChange:e=>{btn();document.body.classList.toggle('playing',e.data==1);if(e.data==0)nextTrack();const d=yt.getVideoData();if(e.data!=1||d.video_id==lastVid)return;lastVid=d.video_id;$('seek').max=yt.getDuration();
 const n=d.title.replace(/[(\[][^)\]]*[)\]]/g,'').split('|')[0].trim(),[a,...b]=n.split(' - ');$('ti').textContent=n;$('su').textContent=d.author;render('','Sözler aranıyor…');match(b.length?a:d.author.replace(/ - Topic|VEVO/,''),b.join(' - ')||a,yt.getDuration())}}})}
 $('ylb').onclick=()=>{const m=$('yl').value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);m?ytPlay(m[1]):err('Geçerli bir YouTube bağlantısı yapıştır.')};
 $('ycon').onclick=async()=>{const id=$('yc').value.trim();if(!id)return err('Önce Google istemci kimliğini gir.');try{if(!window.google)await script('https://accounts.google.com/gsi/client');google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/youtube.readonly',callback:r=>{gt=r.access_token;$('ys').textContent=gt?'Bağlı ✓':'Bağlanamadı'},error_callback:()=>err('Google girişi tamamlanmadı.')}).requestAccessToken()}catch{err('Google giriş servisi yüklenemedi.')}};
@@ -187,8 +225,13 @@ $('oy').onclick=()=>open('https://www.youtube.com/results?search_query='+q(),'_b
 
 const itunes=term=>new Promise(ok=>{const n='it'+Math.random().toString(36).slice(2),e=document.createElement('script'),end=v=>{clearTimeout(t);window[n]=()=>{};e.remove();ok(v)},t=setTimeout(end,8000);window[n]=j=>end(j.results[0]);e.onerror=()=>end();e.src='https://itunes.apple.com/search?limit=1&entity=song&callback='+n+'&term='+encodeURIComponent(term);document.head.append(e)});
 let store='',picks=0,shuffle=false;
-async function pick(x){const id=++picks;show(x);if(need){need=0;return}stop('clock');btn();err('Önizleme aranıyor…');const t=await itunes(x.artistName+' '+x.trackName);if(id!=picks||mode!='clock')return;
-if(!t?.previewUrl)return err('Önizleme yok. Tam şarkı için Bağlantı sekmesinden YouTube’u kullan.');stop('audio');preview=1;store=t.trackViewUrl;au.onloadedmetadata=()=>$('seek').max=au.duration;au.src=t.previewUrl;start()}
+async function pick(x){const id=++picks;show(x);if(need){need=0;return}stop('clock');btn();const known=load('yv',{});let v=known[x.id];
+if(!v){if(!YT_KEY)return err('Tam şarkı için YouTube API anahtarı eklenmeli. Şimdilik ⋯ → “YouTube’da aç”.');err('Tam şarkı aranıyor…');
+try{const get=async p=>{const r=await fetch('https://www.googleapis.com/youtube/v3/'+p+'&key='+YT_KEY);if(!r.ok)throw r.status;return r.json()};
+const a=await get('search?part=id&type=video&videoEmbeddable=true&maxResults=5&q='+encodeURIComponent(x.artistName+' '+x.trackName));const b=await get('videos?part=contentDetails&id='+a.items.map(i=>i.id.videoId));
+const secs=d=>{const m=d.match(/(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)},gap=i=>x.duration?Math.abs(secs(i.contentDetails.duration)-x.duration):0;
+v=b.items.sort((p,q)=>gap(p)-gap(q))[0]?.id;if(!v)return err('YouTube’da oynatılabilir sürüm bulunamadı.');known[x.id]=v;save('yv',known)}catch(e){console.error('LYCRIS youtube:',e);return err(e==403?'YouTube kotası doldu ya da anahtar izinli değil.':'YouTube’a ulaşılamadı.')}}
+if(id==picks){err('');ytPlay(v,true)}}
 au.addEventListener('playing',()=>{document.body.classList.add('playing');if(preview)err('30 sn önizleme (Apple). Sözler bu bölümle eşitlenmez.')});au.addEventListener('pause',()=>document.body.classList.remove('playing'));
 au.onended=()=>{if(!preview&&queue.length>1)play(shuffle?qi+1+Math.floor(Math.random()*(queue.length-1)):qi+1)};
 let seq=0,deb;
@@ -200,7 +243,7 @@ $('q').onfocus=()=>document.body.classList.add('typing');$('q').onblur=()=>setTi
 const chip=(box,label,fn)=>{const b=document.createElement('button');b.className='it';b.textContent=label;b.onclick=fn;box.append(b)};
 function recents(){$('recent').textContent='';load('recent',[]).forEach(q=>{chip($('recent'),q,()=>{$('q').value=q;live(true)});$('recent').lastChild.style.width='auto'})}
 function home(){const h=new Date().getHours();$('hi').textContent=h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar';$('quick').textContent='';
-[['⌕ Şarkı ara',()=>tab(1)],['📁 Dosya aç',()=>$('file').click()],['♥ Favorilerin',()=>tab(2)],['▶ YouTube',()=>tab(4)]].forEach(a=>chip($('quick'),...a));
+[['Şarkı ara',()=>tab(1)],['Dosya aç',()=>$('file').click()],['Favorilerin',()=>tab(2)],['YouTube',()=>tab(4)]].forEach(a=>chip($('quick'),...a));
 list($('rh'),load('hist',[]).slice(0,5),'Henüz bir şey dinlemedin. Aramayla başla.');const st_=Object.entries(load('stats',{})).sort((a,b)=>b[1]-a[1]);$('stats').textContent=st_.length?`${st_.reduce((n,a)=>n+a[1],0)} seçim · En çok: ${st_.slice(0,3).map(a=>a[0]).join(', ')}`:'İstatistik için birkaç şarkı seç.'}
 const show0=show;show=x=>{const st_=load('stats',{});st_[x.artistName]=(st_[x.artistName]||0)+1;save('stats',st_);return show0(x)};
 const lib0=library;library=()=>{lib0();$('pls').textContent='';const p=load('pl',{});for(const n in p){const h=document.createElement('b'),d=document.createElement('div');h.textContent=n;list(d,p[n],'');$('pls').append(h,d)}if(!$('pls').childNodes.length)$('pls').textContent='⋯ → “+ Listeye” ile ilk listeni oluştur.';
@@ -218,6 +261,37 @@ function card_(m){const c=document.createElement('canvas');c.width=1080;c.height
 c.toBlob(b=>{const f=new File([b],'lycris-ani.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})}
 $('mem').onclick=()=>{const n=prompt('Bu anı için kendi notun');if(!n)return;const m={t:$('ti').textContent,a:$('su').textContent.split(' · ')[0],n,c:cols};save('mem',[m,...load('mem',[])].slice(0,20));card_(m)};
 const eq=$('eq'),eg=eq.getContext('2d');(function bars(){eg.clearRect(0,0,300,28);const on=an&&!au.paused;eq.hidden=!on&&au.paused;if(on){an.getByteFrequencyData(data);eg.fillStyle=cols[0];for(let i=0;i<40;i++){const h=2+data[i]/10;eg.fillRect(i*7.5,28-h,5,h)}}requestAnimationFrame(bars)})();
+const YTQ=()=>$('oy').click();$('am').onclick=YTQ;
+let Q=[],tapped='';
+const fileQ=()=>mode=='audio'&&queue.length>1;
+function nextTrack(){if(Q.length){pick(Q.shift());renderQ()}else if(queue.length>1)play(shuffle?qi+1+Math.floor(Math.random()*(queue.length-1)):qi+1)}
+$('next').onclick=nextTrack;au.onended=nextTrack;
+function renderQ(){const box=$('qu'),f=fileQ(),arr=f?queue:Q,from=f?qi+1:0;box.textContent=arr.length>from?'':'Sıra boş.';arr.slice(from).forEach((x,k)=>{const i=from+k,r=document.createElement('div'),n=document.createElement('span');r.className='q';n.textContent=f?x.name:x.trackName+' — '+x.artistName;r.append(n);
+[['↑',()=>{if(i>from)[arr[i-1],arr[i]]=[arr[i],arr[i-1]]}],['↓',()=>{if(i<arr.length-1)[arr[i+1],arr[i]]=[arr[i],arr[i+1]]}],['✕',()=>arr.splice(i,1)]].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{fn();renderQ()};r.append(b)});box.append(r)})}
+$('addq').onclick=()=>{if(!song)return err('Önce bir şarkı seç.');Q.push(song);err('Sıraya eklendi.')};
+$('smart').onclick=()=>{const w=load('stats',{}),all=new Map([...load('fav',[]),...load('hist',[])].map(x=>[x.id,x]));Q=[...all.values()].map(x=>[Math.random()**(1/(1+(w[x.artistName]||0))),x]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);if(!Q.length)return err('Akıllı karışık için önce birkaç şarkı dinle.');nextTrack()};
+$('lines').addEventListener('click',e=>{const p=e.target.closest('p');if(p)tapped=p.textContent});
+$('sl').onclick=()=>{const x=(L[cur]?.x||tapped).slice(0,120);if(!x||!song)return err('Önce bir satıra dokun.');save('lines',[{t:song.trackName,a:song.artistName,n:x,c:cols},...load('lines',[])].slice(0,50));err('Söz kaydedildi. Kitaplıktan kart olarak paylaşabilirsin.')};
+$('lq').oninput=()=>{const q=$('lq').value.trim().toLocaleLowerCase('tr'),all=new Map([...load('hist',[]),...load('fav',[])].map(x=>[x.id,x]));$('lr').textContent='';if(q.length>2)list($('lr'),[...all.values()].filter(x=>(x.plainLyrics||x.syncedLyrics||'').toLocaleLowerCase('tr').includes(q)),'Eşleşme yok.')};
+const lib1=library;library=()=>{lib1();renderQ();$('fl').textContent='';load('lines',[]).forEach(m=>chip($('fl'),m.n+' — '+m.t,()=>card_(m)));if(!$('fl').childNodes.length)$('fl').textContent='⋯ → “Sözü kaydet” ile ekle.'};
+const day=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const show1=show;show=x=>{const g_=load('log',{}),k=day(new Date());g_[k]=[...(g_[k]||[]),x.trackName].slice(-50);save('log',Object.fromEntries(Object.entries(g_).slice(-90)));return show1(x)};
+let sug;async function daily(){if(!sug){try{sug=(await getJSON('https://itunes.apple.com/tr/rss/topsongs/limit=30/json')).feed.entry}catch{$('daily').textContent='Öneriler şu an alınamadı.';return}}$('daily').textContent='';const n=Math.floor(Date.now()/864e5);[0,1,2].forEach(k=>{const e=sug[(n*3+k)%sug.length],t=e['im:artist'].label+' '+e['im:name'].label;chip($('daily'),t,()=>{tab(1);$('q').value=t;live(true)})})}
+const home1=home;home=()=>{home1();daily();const g_=load('log',{}),now=new Date(),c=$('cal');c.textContent='';for(let d=1;d<=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();d++){const k=day(new Date(now.getFullYear(),now.getMonth(),d)),b=document.createElement('button');b.textContent=d;if(g_[k])b.className='d';b.onclick=()=>$('day').textContent=g_[k]?g_[k].join(', '):'Bu gün dinleme yok.';c.append(b)}
+const n={};Object.values(g_).flat().forEach(t=>n[t]=(n[t]||0)+1);const top=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]+' ('+a[1]+')');if(top.length)$('stats').textContent+=' · En çok şarkılar: '+top.join(', ')};
+const paint0=paint;paint=()=>{const t=$('theme').value;if(t)cols=t.split(',');document.body.dataset.th=t?$('theme').selectedOptions[0].text:'';paint0()};
+$('theme').value=load('theme','');paint();$('theme').onchange=e=>{save('theme',e.target.value);if(!e.target.value)cols=['#7c3aed','#be185d','#db2777'];paint()};
+const pv=()=>$('priv').textContent='Gizlilik modu: '+(load('priv',false)?'açık (geçmiş kaydedilmiyor)':'kapalı');$('priv').onclick=()=>{save('priv',!load('priv',false));pv()};pv();
+document.querySelector('header').onclick=e=>{if(!e.target.closest('button'))document.body.classList.toggle('np')};
+const tab1=tab;tab=i=>{document.body.classList.remove('np');tab1(i)};document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
+new MutationObserver(()=>$('bg').style.backgroundImage=$('art').getAttribute('src')?`url("${$('art').src}")`:'').observe($('art'),{attributes:true});
+const svg=p=>'<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle">'+p+'</svg>';
+const I={'▶':'<path d="M7 5l12 7-12 7z"/>','⏸':'<path d="M8 5v14M16 5v14"/>','⏮':'<path d="M6 5v14M19 5l-10 7 10 7z"/>','⏭':'<path d="M18 5v14M5 5l10 7-10 7z"/>','⋯':'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>','🔊':'<path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6"/>','🔇':'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>'};
+for(const k of['pp','prev','next','more','mute']){const b=$(k),f=()=>{const p=I[b.textContent.trim()];if(p)b.innerHTML=svg(p)};new MutationObserver(f).observe(b,{childList:true});f()}
+['<path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/>','<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>','<path d="M5 4v16M10 4v16M14 5l5 15"/>','<path d="M4 7h16M4 17h16M9 4v6M15 14v6"/>','<path d="M4 8h15l-4-4M20 16H5l4 4"/>','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'].forEach((p,i)=>{const b=document.querySelectorAll('nav button')[i];b.innerHTML=svg(p)+'<br>'+['Sözler','Ara','Kitaplık','Ayarlar','Bağlantı','Ana sayfa'][i]});
+let syncing_=false;const synText=t=>$('syn').textContent=t;
+$('syn').onclick=()=>{if(!L.length)return err('Bu şarkının zaman damgalı sözü yok; eşitlenemez.');syncing_=!syncing_;$('syn').classList.toggle('on',syncing_);synText(syncing_?'Şu an söylenen satıra dokun':'Sözleri eşitle')};
+$('lines').addEventListener('click',e=>{const p=e.target.closest('p');if(!syncing_||!p)return;e.stopPropagation();const l=L[[...$('lines').querySelectorAll('p')].indexOf(p)];if(!l)return;off=0;shift(Math.round((l.t-pos())*10)/10);syncing_=false;$('syn').classList.remove('on');synText('Eşitlendi ✓')},true);
 recents();tab(5);
 </script>
 
@@ -226,7 +300,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/fireba
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
+  signInWithPopup,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -251,238 +325,36 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
-const keys = [
-  "fav", "hist", "pl", "mem",
-  "prefs", "stats", "recent", "off"
-];
-
-let currentUser = null;
-let ready = false;
-let syncing = false;
-let lastData = "";
-let syncTimer = null;
-
-const style = document.createElement("style");
-style.textContent = `
-.ly-account {
-  margin: 12px 0 24px;
-  padding: 22px;
-  border-radius: 25px;
-  border: 1px solid #ffffff28;
-  background:
-    radial-gradient(circle at 90% 0%,#7c3aed66,transparent 45%),
-    linear-gradient(135deg,#ffffff20,#ffffff08);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  box-shadow: 0 15px 45px #0005,inset 0 1px 0 #ffffff25;
-}
-.ly-symbol {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  background: linear-gradient(135deg,#7c3aed,#2563eb);
-  font-size: 26px;
-  margin-bottom: 14px;
-}
-.ly-heading {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-.ly-description {
-  font-size: 13px;
-  opacity: .75;
-  margin: 9px 0 15px;
-  overflow-wrap: anywhere;
-}
-.ly-account button {
-  width: 100%;
-  margin-top: 9px;
-  border: 1px solid #ffffff35;
-  background: linear-gradient(110deg,#7c3aed,#2563eb);
-  color: white;
-  font-weight: 700;
-}
-.ly-foot {
-  font-size: 11px;
-  opacity: .55;
-  margin-top: 13px;
-  line-height: 1.5;
-}
-`;
-document.head.appendChild(style);
-
-const settings = document.getElementById("v3");
-
-if (!settings) {
-  console.error("LYCRIS Ayarlar bölümü bulunamadı.");
-} else {
-  const card = document.createElement("div");
-  card.className = "ly-account";
-
-  card.innerHTML = `
-    <div class="ly-symbol">✦</div>
-    <div class="ly-heading">LYCRIS HESABI</div>
-    <div class="ly-description" id="lyStatus">
-      Hesabınla giriş yap ve verilerini eşitle.
-    </div>
-    <button type="button" id="lyLogin">Google ile giriş yap</button>
-    <button type="button" id="lyLogout" hidden>Çıkış yap</button>
-    <div class="ly-foot">
-      Favorilerin, listelerin, geçmişin, ayarların ve anıların hesabınla eşitlenir.
-    </div>
-  `;
-
-  settings.prepend(card);
-
-  const status = card.querySelector("#lyStatus");
-  const login = card.querySelector("#lyLogin");
-  const logout = card.querySelector("#lyLogout");
-
-  function readLocal() {
-    const result = {};
-    for (const key of keys) {
-      try {
-        const value = localStorage.getItem("ly_" + key);
-        result[key] = value === null ? null : JSON.parse(value);
-      } catch {
-        result[key] = null;
-      }
-    }
-    return result;
-  }
-
-  function writeLocal(data) {
-    for (const key of keys) {
-      if (!Object.prototype.hasOwnProperty.call(data, key)) continue;
-      try {
-        localStorage.setItem("ly_" + key, JSON.stringify(data[key]));
-      } catch (error) {
-        console.error("LYCRIS local storage:", error);
-      }
-    }
-
-    window.dispatchEvent(new Event("lyCloudLoaded"));
-  }
-
-  async function sync() {
-    if (!currentUser || !ready || syncing) return;
-
-    const user = currentUser;
-    const data = readLocal();
-    const json = JSON.stringify(data);
-
-    if (json === lastData) return;
-
-    syncing = true;
-
-    try {
-      await setDoc(
-        doc(db, "users", user.uid, "data", "main"),
-        {
-          ...data,
-          updatedAt: Date.now()
-        },
-        { merge: true }
-      );
-
-      if (currentUser?.uid === user.uid) {
-        lastData = json;
-        status.textContent = "☁ Verilerin eşitlendi";
-      }
-    } catch (error) {
-      console.error("LYCRIS sync:", error);
-      status.textContent = "Senkronizasyon başarısız. İnternetini kontrol et.";
-    } finally {
-      syncing = false;
-    }
-  }
-
-  function scheduleSync() {
-    clearTimeout(syncTimer);
-    syncTimer = setTimeout(sync, 1200);
-  }
-
-  login.addEventListener("click", async () => {
-    login.disabled = true;
-    status.textContent = "Google hesabın açılıyor...";
-
-    try {
-      await signInWithRedirect(auth, provider);
-    } catch (error) {
-      console.error("LYCRIS login:", error);
-
-      if (error.code === "auth/popup-blocked") {
-        status.textContent = "Google penceresi engellendi. Tarayıcı izinlerini kontrol et.";
-      } else if (error.code === "auth/unauthorized-domain") {
-        status.textContent = "Bu site Firebase yetkili alan adlarında değil.";
-      } else {
-        status.textContent = "Giriş başarısız: " + error.message;
-      }
-    } finally {
-      login.disabled = false;
-    }
-  });
-
-  logout.addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error(error);
-      status.textContent = "Çıkış yapılamadı.";
-    }
-  });
-
-  onAuthStateChanged(auth, async user => {
-    currentUser = user;
-    console.log("LYCRIS OTURUM:", user ? user.email : "KULLANICI YOK");
-    ready = false;
-    lastData = "";
-    clearTimeout(syncTimer);
-
-    if (!user) {
-      status.textContent = "Henüz giriş yapılmadı.";
-      login.hidden = false;
-      logout.hidden = true;
-      return;
-    }
-
-    login.hidden = true;
-    logout.hidden = false;
-    status.textContent = "Bulut verilerin yükleniyor...";
-
-    try {
-      const ref = doc(db, "users", user.uid, "data", "main");
-      const snapshot = await getDoc(ref);
-
-      if (currentUser?.uid !== user.uid) return;
-
-      if (snapshot.exists()) {
-        writeLocal(snapshot.data());
-      }
-
-      ready = true;
-      await sync();
-
-      if (currentUser?.uid === user.uid) {
-        status.textContent = "✓ " + (user.displayName || user.email);
-      }
-    } catch (error) {
-      console.error("LYCRIS cloud:", error);
-      status.textContent = "Bulut verilerine ulaşılamadı. Tekrar deneyebilirsin.";
-    }
-  });
-
-  window.addEventListener("storage", scheduleSync);
-  window.addEventListener("lyCloudLoaded", () => {
-    if (typeof library === "function") library();
-    if (typeof home === "function") home();
-  });
-
-  setInterval(sync, 5000);
-}
+const keys=["fav","hist","pl","mem","prefs","stats","recent","off","log","lines"];
+let currentUser=null,ready=false,busy=null;
+const ls=localStorage,get=k=>{try{return JSON.parse(ls.getItem("ly_"+k))}catch{return null}};
+const read=()=>Object.fromEntries(keys.map(k=>[k,get(k)]));
+const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
+const clear=()=>[...keys,"owner","synced","yv","art"].forEach(k=>ls.removeItem("ly_"+k));
+const card=document.createElement("div");card.className="ly-account";
+card.innerHTML='<h3>LYCRIS hesabı</h3><p id="lyStatus">Oturum kontrol ediliyor…</p><button type="button" id="lyLogin">Google ile giriş yap</button><button type="button" id="lyLogout" hidden>Çıkış yap</button>';
+document.getElementById("v3").prepend(card);
+const [status,login,logout]=["#lyStatus","#lyLogin","#lyLogout"].map(q=>card.querySelector(q));
+const name=u=>"✓ "+(u.displayName||u.email);
+async function push(){const u=currentUser;if(!u||!ready||ls.ly_owner!==u.uid)return false;const data=read(),json=stable(data);if(json===ls.ly_synced)return true;
+try{await setDoc(doc(db,"users",u.uid,"data","main"),{...data,updatedAt:Date.now()},{mergeFields:[...keys,"updatedAt"]});if(ls.ly_owner===u.uid){ls.ly_synced=json;status.textContent=name(u)+" · eşitlendi"}return true}
+catch(e){console.error("LYCRIS sync:",e.code,e.message);status.textContent=name(u)+" · eşitlenemedi ("+(e.code||"ağ hatası")+")";return false}}
+const sync=()=>busy||=push().finally(()=>busy=null);
+const join=(c,l)=>Array.isArray(c)&&Array.isArray(l)?[...new Map([...c,...l].map(x=>[x?.id??stable(x),x])).values()]:c&&l&&typeof c==="object"?{...l,...c}:c??l;
+login.onclick=()=>{status.textContent="Google hesabın açılıyor…";signInWithPopup(auth,provider).catch(e=>{console.error("LYCRIS login:",e.code,e.message);
+status.textContent=e.code==="auth/unauthorized-domain"?"Bu alan adı Firebase’de yetkili değil.":e.code==="auth/popup-blocked"?"Açılır pencere engellendi. İzin verip tekrar dene.":"Giriş tamamlanamadı: "+e.code})};
+logout.onclick=async()=>{await busy;if(!await sync()&&!confirm("Son değişiklikler eşitlenemedi. Yine de çıkılsın mı?"))return;ready=false;try{await signOut(auth);clear();location.reload()}catch(e){console.error("LYCRIS logout:",e);ready=true;status.textContent="Çıkış yapılamadı."}};
+onAuthStateChanged(auth,async user=>{currentUser=user;ready=false;console.log("LYCRIS oturum:",user?user.uid:"yok");login.hidden=!!user;logout.hidden=!user;
+if(!user){status.textContent="Henüz giriş yapılmadı.";return}
+status.textContent=name(user)+" · veriler yükleniyor…";
+let changed=false;if(ls.ly_owner&&ls.ly_owner!==user.uid){clear();changed=true}
+try{const snap=await getDoc(doc(db,"users",user.uid,"data","main"));if(currentUser?.uid!==user.uid)return;
+const cloud=snap.exists()?snap.data():{},local=read(),mine=ls.ly_owner===user.uid,unsent=mine&&ls.ly_synced&&stable(local)!==ls.ly_synced;
+const next=Object.fromEntries(keys.map(k=>[k,unsent?local[k]:mine?cloud[k]??local[k]:join(cloud[k],local[k])]));
+if(stable(next)!==stable(local))changed=true;keys.forEach(k=>next[k]!=null&&ls.setItem("ly_"+k,JSON.stringify(next[k])));ls.ly_owner=user.uid;ready=true;await sync();
+if(changed)location.reload();else status.textContent=name(user)+" · eşitlendi"}
+catch(e){console.error("LYCRIS cloud:",e.code,e.message);if(changed)return location.reload();status.textContent=name(user)+" · bulut verisine ulaşılamadı ("+(e.code||"ağ")+")"}});
+setInterval(()=>ready&&sync(),5000);
 </script>
 </body>
 </html>
